@@ -5,17 +5,21 @@ import {
   Route
 }
   from 'react-router-dom';
-import dashboard from './pages/Admin/dashboard';
+import Dashboard from './pages/Admin/dashboard';
 import Login from './pages/Auth/Login';
 import SignUp from './pages/Auth/SignUp';
-import managetasks from './pages/Admin/managetasks';
-import createtask from './pages/Admin/createtask';
+import ManageTasks from './pages/Admin/managetasks';
+import ManageUsers from './pages/Admin/manageusers';
+import CreateTask from './pages/Admin/createtask';
+import AdminLayout from './components/Layouts/AdminLayout';
 
-import userdashboard from './pages/User/userdashboard';
-import mytask from './pages/User/mytask';
-import viewtaskdetails from './pages/User/viewtaskdetails';
+import UserDashboard from './pages/User/userdashboard';
+import MyTask from './pages/User/mytask';
+import UserCreateTask from './pages/User/createTask';
+import ViewTaskDetails from './pages/User/viewtaskdetails';
+import UserLayout from './components/Layouts/UserLayout';
 
-import PrivateRoute from './routes/PrivateRoute'
+import PrivateRoute from './routes/PrivateRoute';
 const App = () => {
   return (
     <div>
@@ -26,17 +30,25 @@ const App = () => {
 
           {/* Admin Routes */}
           <Route element={<PrivateRoute allowedRoles={['admin']} />}>
-            <Route path="/admin/dashboard" element={<dashboard />} />
-            <Route path="/admin/tasks" element={<managetasks />} />
-            <Route path="/admin/users" element={<manageusers />} />
-            <Route path="/admin/createtask" element={<createtask />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Dashboard />} />
+              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="tasks" element={<ManageTasks />} />
+              <Route path="team-members" element={<ManageUsers />} />
+              <Route path="createtask" element={<CreateTask />} />
+            </Route>
           </Route>
 
           {/* User Routes */}
-          <Route element={<PrivateRoute allowedRoles={['admin']} />}>
-            <Route path="/user/dashboard" element={<dashboard />} />
-            <Route path="/user/mytasks" element={<mytasks />} />
-            <Route path="/user/task-details/:id" element={<viewtaskdetails />} />
+          <Route element={<PrivateRoute allowedRoles={['member']} />}>
+            <Route path="/user" element={<UserLayout />}>
+              <Route path="dashboard" element={<UserDashboard />} />
+              <Route path="mytasks" element={<MyTask />} />
+              <Route path="manage-tasks" element={<ManageTasks />} />
+              <Route path="create-task" element={<UserCreateTask />} />
+              <Route path="team-members" element={<ManageUsers />} />
+              <Route path="task-details/:id" element={<ViewTaskDetails />} />
+            </Route>
           </Route>
         </Routes>
       </Router>

@@ -25,6 +25,7 @@ const registerUser = async (req, res) => {
       password,
       profileImageUrl,
       adminInviteToken,
+      accountType,
     } = req.body;
 
     // Check if user already exists
@@ -34,6 +35,17 @@ const registerUser = async (req, res) => {
       return res.status(400).json({
         message: "User already exists",
       });
+    }
+
+    // Validate admin registration
+    let role = "member";
+    if (accountType === "admin") {
+      if (adminInviteToken !== process.env.ADMIN_INVITE_TOKEN) {
+        return res.status(401).json({
+          message: "Invalid admin invite token",
+        });
+      }
+      role = "admin";
     }
 
     // Hash password
@@ -46,11 +58,7 @@ const registerUser = async (req, res) => {
       email,
       password: hashedPassword,
       profileImageUrl,
-
-      role:
-        adminInviteToken === process.env.ADMIN_INVITE_TOKEN
-          ? "admin"
-          : "member",
+      role,
     });
 
     // Send response
